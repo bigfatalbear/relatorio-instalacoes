@@ -1,5 +1,5 @@
 /* Service worker — cache offline do app. */
-const CACHE = 'ri-v9';
+const CACHE = 'ri-v10';
 
 const ASSETS = [
   './',
