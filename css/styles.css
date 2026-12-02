@@ -85,8 +85,11 @@ h2 { font-size: 1.06rem; letter-spacing: -.01em; }
 .app-header__inner {
   max-width: 920px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap;
   padding: 10px 16px;
 }
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.header-actions .btn { white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand__logo { border-radius: 10px; flex: none; }
 .brand__text { display: flex; flex-direction: column; min-width: 0; }

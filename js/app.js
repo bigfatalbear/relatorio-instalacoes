@@ -119,6 +119,8 @@ function cacheElements() {
   els.importFile = $('#import-file');
   els.restoreFile = $('#restore-file');
   els.toast = $('#toast');
+  els.newInstallBtn = $('#btn-new-install');
+  els.addressChangeBtn = $('#btn-address-change');
   els.installBtn = $('#btn-install');
   els.shareBackup = $('#btn-share-backup');
 
@@ -177,6 +179,8 @@ function setReportDefaults() {
 function bindEvents() {
   $$('[data-tab]').forEach((btn) => btn.addEventListener('click', () => goToTab(btn.dataset.tab)));
   $$('[data-goto]').forEach((btn) => btn.addEventListener('click', () => goToTab(btn.dataset.goto)));
+  els.newInstallBtn.addEventListener('click', () => startQuickEntry('install'));
+  els.addressChangeBtn.addEventListener('click', () => startQuickEntry('address'));
 
   els.form.addEventListener('submit', onSaveRecord);
   els.cancelEdit.addEventListener('click', (e) => { e.preventDefault(); setFormDefaults(); });
@@ -254,6 +258,21 @@ function goToTab(tab) {
 }
 
 /* ---------------- lançamentos ---------------- */
+
+function startQuickEntry(kind) {
+  goToTab('lancamentos');
+  setFormDefaults();
+  if (kind === 'address') {
+    els.note.value = 'Troca de endereço';
+    els.formTitle.textContent = 'Troca de endereço';
+    els.formHint.textContent = 'Registre a troca de endereço do cliente.';
+  } else {
+    els.formTitle.textContent = 'Instalação nova';
+    els.formHint.textContent = 'Preencha os dados da nova instalação.';
+  }
+  els.form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  els.client.focus({ preventScroll: true });
+}
 
 function readForm() {
   return {
