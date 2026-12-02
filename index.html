@@ -28,8 +28,6 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="btn-new-install" class="btn btn--primary btn--sm" type="button">Instalação nova</button>
-        <button id="btn-address-change" class="btn btn--ghost btn--sm" type="button">Troca de endereço</button>
         <button id="btn-install" class="btn btn--ghost btn--sm" type="button" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Instalar app
@@ -45,6 +43,11 @@
         <div class="kpi"><span class="kpi__label">Instalações</span><strong class="kpi__value" id="kpi-install">0</strong></div>
         <div class="kpi"><span class="kpi__label">Câmeras</span><strong class="kpi__value" id="kpi-camera">0</strong></div>
         <div class="kpi kpi--money"><span class="kpi__label">Total do mês</span><strong class="kpi__value" id="kpi-total">R$ 0,00</strong></div>
+      </div>
+
+      <div class="quick-actions" aria-label="Novo lançamento">
+        <button id="btn-new-install" class="btn btn--primary" type="button">Instalação nova</button>
+        <button id="btn-address-change" class="btn btn--ghost" type="button">Troca de endereço</button>
       </div>
 
       <form id="record-form" class="card" autocomplete="off">

@@ -126,6 +126,14 @@ h2 { font-size: 1.06rem; letter-spacing: -.01em; }
 .kpi__value { font-size: 1.45rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .kpi--money .kpi__value { font-size: 1.12rem; color: var(--brand); }
 
+/* ---------- Quick actions ---------- */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.quick-actions .btn { width: 100%; }
+
 /* ---------- Forms ---------- */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .field { display: grid; gap: 5px; min-width: 0; }
