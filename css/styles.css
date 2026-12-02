@@ -57,6 +57,16 @@ body {
   line-height: 1.5;
   padding-bottom: calc(84px + var(--safe-bottom));
   -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/palmasnet-background.png") center / cover no-repeat;
+  opacity: .12;
+  pointer-events: none;
 }
 
 h1, h2, h3, p { margin: 0; }
@@ -125,14 +135,6 @@ h2 { font-size: 1.06rem; letter-spacing: -.01em; }
 .kpi__label { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .kpi__value { font-size: 1.45rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .kpi--money .kpi__value { font-size: 1.12rem; color: var(--brand); }
-
-/* ---------- Quick actions ---------- */
-.quick-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.quick-actions .btn { width: 100%; }
 
 /* ---------- Forms ---------- */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -380,6 +382,7 @@ code {
 @media print {
   :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #444; --line: #bbb; --brand: #000; --brand-soft: #f0f0f0; --surface-2: #f7f7f7; --shadow: none; }
   body { padding: 0; background: #fff; }
+  body::before { display: none; }
   .app-header, .tabbar, .share-bar, .card, .toast, .skip-link, .kpi-grid, #report-actions { display: none !important; }
   .app-main { padding: 0; max-width: none; }
   .report { border: 0; box-shadow: none; padding: 0; }

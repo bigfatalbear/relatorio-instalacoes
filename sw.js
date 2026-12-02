@@ -1,10 +1,11 @@
 /* Service worker — cache offline do app. */
-const CACHE = 'ri-v8';
+const CACHE = 'ri-v9';
 
 const ASSETS = [
   './',
   './index.html',
   './css/styles.css',
+  './assets/palmasnet-background.png',
   './js/app.js',
   './js/db.js',
   './js/reports.js',
